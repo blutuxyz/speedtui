@@ -94,6 +94,15 @@ Terminal speed test that should feel like speedtest.net, built on iperf3.
 - Linux (WSL) tests pass, there the early stop sends SIGINT. Not tried against
   a real server on Linux yet.
 
+## Verified for self update (2026-12-08)
+- CI green on ubuntu 3.11/3.13 and windows 3.8/3.11/3.13; release v2.1.0
+  published by the workflow.
+- A 2.0.0 copy outside git updated itself from the real release on Windows
+  (file byte identical, app restarted showing "updated from 2.0.0 to 2.1.0")
+  and on Linux/WSL (execve, file mode 755 kept).
+- Not tried: Ctrl-C inside the restarted app on Windows (parent waits with
+  SIGINT ignored), and the Romanian VPS updating itself.
+
 ## Not verified yet
 - Keys on Windows (msvcrt path, unchanged code, only simulated).
 - macOS link detection (mac_link) has never run.
