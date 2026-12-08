@@ -1,0 +1,44 @@
+# Every push runs the tests on Linux and Windows. When they pass on main and
+# VERSION in speedtui.py is new, a release is published: installed copies pick
+# it up the next time they start.
+name: tests and release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.9", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover tests -v
+
+  release:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish a release when VERSION is new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^VERSION = "\([0-9.]*\)".*/\1/p' speedtui.py)
+          if [ -z "$version" ]; then echo "no VERSION in speedtui.py"; exit 1; fi
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "v$version is already released, bump VERSION to ship an update"
+            exit 0
+          fi
+          gh release create "v$version" speedtui.py --title "speedtui $version" --generate-notes
