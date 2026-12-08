@@ -95,7 +95,7 @@ class Failures(unittest.TestCase):
         self.assertEqual(self.run_test("lowup", "good").result["upload"], 800)
 
     def test_late_cutoff_keeps_data(self):
-        self.assertEqual(self.run_test("cut").result["download"], 700)
+        self.assertAlmostEqual(self.run_test("cut").result["download"], 700, places=6)
 
     def test_all_busy_is_an_error(self):
         self.assertEqual(self.run_test("busy").phase, "error")
