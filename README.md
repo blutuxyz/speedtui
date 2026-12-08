@@ -14,23 +14,47 @@ Python 3.8+, no pip packages. Linux, Windows and macOS.
   unsteady one is measured longer, up to about 45 s. Fixed lengths
   (5, 10, 15, 30 s) are under `t`.
 
-## Install
+## Quick start
 
-First iperf3:
+One command downloads speedtui into your home folder and starts it. You need
+Python and iperf3 first, see [Requirements](#requirements).
 
-| System | Command |
-|---|---|
-| Debian/Ubuntu | `sudo apt install iperf3` |
-| Windows | `winget install --id ar51an.iPerf3 --exact` |
-| macOS | `brew install iperf3` |
+**Linux and macOS**
 
-Then the script, one file:
+```sh
+curl -fsSLo ~/speedtui.py https://github.com/blutuxyz/speedtui/releases/latest/download/speedtui.py && python3 ~/speedtui.py
+```
 
-    # Linux and macOS
-    curl -fLO https://github.com/blutuxyz/speedtui/releases/latest/download/speedtui.py
+**Windows** (PowerShell)
 
-    # Windows (PowerShell)
-    Invoke-WebRequest https://github.com/blutuxyz/speedtui/releases/latest/download/speedtui.py -OutFile speedtui.py
+```powershell
+iwr -useb https://github.com/blutuxyz/speedtui/releases/latest/download/speedtui.py -OutFile $HOME\speedtui.py; if ($?) { py $HOME\speedtui.py }
+```
+
+Next time just run `python3 ~/speedtui.py` (Windows: `py $HOME\speedtui.py`).
+There is no need to download it again: it updates itself.
+
+## Requirements
+
+Python 3.8 or newer and iperf3. No pip packages.
+
+| System | Python | iperf3 |
+|---|---|---|
+| Windows 10 / 11 | `winget install -e --id Python.Python.3.13` | `winget install -e --id ar51an.iPerf3` |
+| Debian / Ubuntu | `sudo apt install python3` | `sudo apt install iperf3` |
+| Fedora / RHEL | `sudo dnf install python3` | `sudo dnf install iperf3` |
+| Arch / Manjaro | `sudo pacman -S python` | `sudo pacman -S iperf3` |
+| Alpine | `sudo apk add python3` | `sudo apk add iperf3` |
+| macOS | `brew install python` | `brew install iperf3` |
+
+- Check what you have with `python3 --version` (Windows: `py --version`).
+  Most Linux systems already come with Python.
+- Logged in as root (a typical VPS), leave out `sudo`.
+- Debian and Ubuntu ask whether iperf3 should start as a daemon: answer No,
+  speedtui only needs the client.
+- Windows: open a new terminal after installing iperf3, so it is found.
+- macOS without Homebrew: get it from https://brew.sh, or Python from
+  https://www.python.org/downloads/.
 
 ## Updates
 
@@ -55,7 +79,7 @@ version you have.
     python3 speedtui.py --no-lookup              # no provider / public IP lookup
     python3 speedtui.py -t 10                    # fixed 10 s each way instead of optimal
 
-On Windows use `python` instead of `python3`. The layout adapts to the window,
+On Windows use `py` instead of `python3`. The layout adapts to the window,
 from 60 x 20 up to full screen.
 
 ## Keys
